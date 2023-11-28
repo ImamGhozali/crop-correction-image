@@ -1,0 +1,16 @@
+.imageCanvasContainer {
+    position: relative;
+    /* Or 'block' depending on your layout needs */
+}
+
+.imageCanvasContainer img,
+.imageCanvasContainer canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.imageCanvasContainer canvas {
+    position: absolute;
+    /* Optional, allows clicking 'through' the canvas */
+}
