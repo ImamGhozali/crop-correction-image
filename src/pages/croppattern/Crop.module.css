@@ -1,5 +1,6 @@
 .imageCanvasContainer {
     position: relative;
+    width: 40%;
     /* Or 'block' depending on your layout needs */
 }
 
