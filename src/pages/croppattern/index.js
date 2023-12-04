@@ -20,15 +20,7 @@ const CropPattern = () => {
 
             canvasRef.current.width = imgWidth;
             canvasRef.current.height = imgHeight;
-            console.log('canvas width', imgWidth);
-            console.log('canvas height', imgHeight);
-            // const context = canvasRef.current.getContext('2d');
-            // context.beginPath(); // Start the path
-            // context.moveTo(50, 50); // Start point (x, y)
-            // context.lineTo(250, 250); // End point (x, y)
-            // context.strokeStyle = 'blue'; // Line color
-            // context.lineWidth = 5; // Line width
-            // context.stroke(); // Draw the line
+
         }
     }, [imgRef.current]);
 
@@ -72,16 +64,26 @@ const CropPattern = () => {
         imageDiv = document.getElementById('imageDiv');
         imageDiv.style.width = canvas.width + 'px';
         imageDiv.style.height = canvas.height + 'px';
-        
+
         patternList.push(image);
         isDraggingList.push(false);
         addEventListener();
-        
+
     }
+
+    useEffect(() => {
+        return () => {
+            patternList.forEach((pattern) => {
+                pattern.removeEventListener('mousedown');
+                pattern.removeEventListener('mouseup');
+                document.removeEventListener('mousemove');
+            });
+        };
+    }, [patternList]);
 
     const addEventListener = () => {
         console.log('addEventListener ', patternList);
-        patternList.forEach((pattern,index) => {
+        patternList.forEach((pattern, index) => {
             pattern.addEventListener('mousedown', function (e) {
                 console.log('mousedown');
                 isDraggingList[index] = true;
@@ -100,14 +102,15 @@ const CropPattern = () => {
                 console.log('mousemove');
                 e.preventDefault();
                 if (isDraggingList[index]) {
+                    if (e.clientX + x < 0 || e.clientY + y < 0) return;
+                    if (e.clientX + x > canvasRef.current.width - pattern.offsetWidth || e.clientY + y > canvasRef.current.height - pattern.offsetHeight) return;
                     pattern.style.left = e.clientX + x + 'px';
                     pattern.style.top = e.clientY + y + 'px';
-                    console.log('pattern.style.left', pattern.style.left);
-                    console.log('pattern.style.top', pattern.style.top);
+
                 }
             }, false);
         })
-    
+
     }
 
 
