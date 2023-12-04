@@ -12,7 +12,6 @@ const CropPattern = () => {
     var x = 0;
     var y = 0;
 
-
     useEffect(() => {
         if (imgRef.current) {
             const imgWidth = imgRef.current.offsetWidth;
@@ -21,27 +20,31 @@ const CropPattern = () => {
             canvasRef.current.width = imgWidth;
             canvasRef.current.height = imgHeight;
 
+            // set imageDiv size
+            imageDiv = document.getElementById('imageDiv');
+            imageDiv.style.width = imgWidth + 'px';
+            imageDiv.style.height = imgWidth + 250 + 'px';
         }
     }, [imgRef.current]);
 
 
-    const rotate = (e) => {
-        e.preventDefault();
-        setRotationAngle((rotationAngle + 90) % 360);
+    // const rotate = (e) => {
+    //     e.preventDefault();
+    //     setRotationAngle((rotationAngle + 90) % 360);
 
-        // imgRef.current.style.display = 'none';
-        const img = imgRef.current;
-        const canvas = canvasRef.current;
-        const ctx = canvas.getContext('2d');
+    //     // imgRef.current.style.display = 'none';
+    //     const img = imgRef.current;
+    //     const canvas = canvasRef.current;
+    //     const ctx = canvas.getContext('2d');
 
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.save();
-        ctx.translate(canvas.width / 2, canvas.height / 2);
-        ctx.rotate((rotationAngle * Math.PI) / 180);
-        ctx.drawImage(img, -img.width / 2, -img.height / 2);
-        ctx.restore();
+    //     ctx.clearRect(0, 0, canvas.width, canvas.height);
+    //     ctx.save();
+    //     ctx.translate(canvas.width / 2, canvas.height / 2);
+    //     ctx.rotate((rotationAngle * Math.PI) / 180);
+    //     ctx.drawImage(img, -img.width / 2, -img.height / 2);
+    //     ctx.restore();
 
-    }
+    // }
 
 
     const loadImage = (src) => {
@@ -57,13 +60,14 @@ const CropPattern = () => {
         image.style.left = canvas.width / 2.2 + 'px';
         image.style.position = 'absolute';
         image.style.zIndex = "100";
+        image.id = pattern;
         image.src = pattern; // Replace with your image path
         document.getElementById('imageDiv').appendChild(image);
 
-        // set imageDiv size
-        imageDiv = document.getElementById('imageDiv');
-        imageDiv.style.width = canvas.width + 'px';
-        imageDiv.style.height = canvas.height + 'px';
+        // // set imageDiv size
+        // imageDiv = document.getElementById('imageDiv');
+        // imageDiv.style.width = canvas.width + 'px';
+        // imageDiv.style.height = canvas.height + 250 + 'px';
 
         patternList.push(image);
         isDraggingList.push(false);
@@ -71,16 +75,16 @@ const CropPattern = () => {
 
     }
 
-    useEffect(() => {
-        return () => {
-            patternList.forEach((pattern) => {
-                pattern.removeEventListener('mousedown');
-                pattern.removeEventListener('mouseup');
-                document.removeEventListener('mousemove');
-            });
-        };
-    }, [patternList]);
-
+    // useEffect(() => {
+    //     return () => {
+    //         patternList.forEach((pattern) => {
+    //             pattern.removeEventListener('mousedown');
+    //             pattern.removeEventListener('mouseup');
+    //             document.removeEventListener('mousemove');
+    //         });
+    //     };
+    // }, [patternList]);
+    var rotationAngle = 0;
     const addEventListener = () => {
         console.log('addEventListener ', patternList);
         patternList.forEach((pattern, index) => {
@@ -109,6 +113,13 @@ const CropPattern = () => {
 
                 }
             }, false);
+
+            document.getElementById('rotateButton').addEventListener('click', function() {
+                rotationAngle = (rotationAngle + 90) % 360;
+                pattern.style.transform = `rotate(${rotationAngle}deg)`;
+            });
+           
+        
         })
 
     }
@@ -128,8 +139,7 @@ const CropPattern = () => {
                     <canvas
                         ref={canvasRef}
                     ></canvas>
-                    {/* <button style={{ position: 'relative', marginTop: '48%' }} onClick={(e) => rotate(e)}>Rotate</button> */}
-
+                    <button id="rotateButton" style={{position:'absolute', bottom:'0'}}>Rotate Image</button>
                 </div>
 
             </div>
